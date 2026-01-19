@@ -1,0 +1,123 @@
+<div class="my-grades-container" *ngIf="studentReport$ | async as report">
+  <div class="header">
+    <h1>
+      <mat-icon>school</mat-icon>
+      Mes Notes
+    </h1>
+    <button mat-raised-button color="accent" (click)="exportToJson(report)">
+      <mat-icon>download</mat-icon>
+      Exporter mon bulletin
+    </button>
+  </div>
+
+  <!-- Carte de bienvenue -->
+  <mat-card class="welcome-card">
+    <mat-card-content>
+      <h2>Bonjour {{ report.student.name }} ! 👋</h2>
+      <p>Voici un résumé de vos résultats académiques.</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Statistiques -->
+  <div class="stats-grid">
+    <mat-card class="stat-card highlight">
+      <mat-card-content>
+        <div class="stat-icon" [style.background-color]="'#4caf50'">
+          <mat-icon>grade</mat-icon>
+        </div>
+        <div class="stat-info">
+          <label>Moyenne Générale</label>
+          <h2 [appGradeHighlight]="report.stats.generalAverage">
+            {{ report.stats.generalAverage | number:'1.2-2' }} / 20
+          </h2>
+          <p class="status-text">{{ report.stats.generalAverage | gradeStatus }}</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon" [style.background-color]="'#2196f3'">
+          <mat-icon>book</mat-icon>
+        </div>
+        <div class="stat-info">
+          <label>Modules Inscrits</label>
+          <h2>{{ report.stats.totalModules }}</h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon" [style.background-color]="'#4caf50'">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="stat-info">
+          <label>Modules Validés</label>
+          <h2>{{ report.stats.passedModules }}</h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon" [style.background-color]="'#ff9800'">
+          <mat-icon>trending_up</mat-icon>
+        </div>
+        <div class="stat-info">
+          <label>Taux de Réussite</label>
+          <h2>{{ (report.stats.passedModules / report.stats.totalModules * 100) | number:'1.0-0' }}%</h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Détails par module -->
+  <mat-card class="modules-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>assignment</mat-icon>
+        Détails par Module
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="module-list">
+        <div class="module-item" *ngFor="let moduleAvg of report.moduleAverages">
+          <div class="module-header">
+            <div class="module-title">
+              <h3>{{ moduleAvg.moduleName }}</h3>
+              <mat-chip [style.background-color]="moduleAvg.passed ? '#c8e6c9' : '#ffcdd2'">
+                {{ moduleAvg.moduleCode }}
+              </mat-chip>
+            </div>
+            <div class="module-average">
+              <span [appGradeHighlight]="moduleAvg.average" class="average-value">
+                {{ moduleAvg.average | number:'1.2-2' }} / 20
+              </span>
+            </div>
+          </div>
+          <div class="module-footer">
+            <div class="module-info">
+              <mat-icon>stars</mat-icon>
+              <span>Coefficient: {{ moduleAvg.coefficient }}</span>
+            </div>
+            <div class="module-status" [class.passed]="moduleAvg.passed" [class.failed]="!moduleAvg.passed">
+              <mat-icon>{{ moduleAvg.passed ? 'check_circle' : 'cancel' }}</mat-icon>
+              <span>{{ moduleAvg.passed ? 'Validé' : 'Non validé' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="report.moduleAverages.length === 0" class="no-modules">
+        <mat-icon>info</mat-icon>
+        <p>Vous n'êtes inscrit à aucun module pour le moment.</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="loading-container" *ngIf="!(studentReport$ | async)">
+  <app-loading-spinner></app-loading-spinner>
+</div>
+

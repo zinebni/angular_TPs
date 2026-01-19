@@ -1,0 +1,137 @@
+<div class="student-detail-container" *ngIf="studentReport$ | async as report">
+  <div class="header">
+    <button mat-icon-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Bulletin de {{ report.student.name }}</h1>
+    <button mat-raised-button color="accent" (click)="exportToJson(report)">
+      <mat-icon>download</mat-icon>
+      Exporter JSON
+    </button>
+  </div>
+
+  <!-- Informations de l'étudiant -->
+  <mat-card class="student-info-card">
+    <mat-card-header>
+      <mat-card-title>Informations de l'étudiant</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="info-grid">
+        <div class="info-item">
+          <mat-icon>person</mat-icon>
+          <div>
+            <label>Nom</label>
+            <p>{{ report.student.name }}</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <mat-icon>email</mat-icon>
+          <div>
+            <label>Email</label>
+            <p>{{ report.student.email }}</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <mat-icon>badge</mat-icon>
+          <div>
+            <label>N° Inscription</label>
+            <p>{{ report.student.registrationNumber }}</p>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Statistiques globales -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon" [style.background-color]="'#4caf50'">
+          <mat-icon>grade</mat-icon>
+        </div>
+        <div class="stat-info">
+          <label>Moyenne Générale</label>
+          <h2 [appGradeHighlight]="report.stats.generalAverage">
+            {{ report.stats.generalAverage | number:'1.2-2' }} / 20
+          </h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon" [style.background-color]="'#2196f3'">
+          <mat-icon>book</mat-icon>
+        </div>
+        <div class="stat-info">
+          <label>Total Modules</label>
+          <h2>{{ report.stats.totalModules }}</h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon" [style.background-color]="'#4caf50'">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="stat-info">
+          <label>Modules Validés</label>
+          <h2>{{ report.stats.passedModules }}</h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon" [style.background-color]="'#f44336'">
+          <mat-icon>cancel</mat-icon>
+        </div>
+        <div class="stat-info">
+          <label>Modules Échoués</label>
+          <h2>{{ report.stats.failedModules }}</h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Détails par module -->
+  <mat-card class="modules-card">
+    <mat-card-header>
+      <mat-card-title>Détails par Module</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="module-item" *ngFor="let moduleAvg of report.moduleAverages">
+        <div class="module-header">
+          <div class="module-title">
+            <h3>{{ moduleAvg.moduleName }}</h3>
+            <mat-chip>{{ moduleAvg.moduleCode }}</mat-chip>
+          </div>
+          <div class="module-average">
+            <span [appGradeHighlight]="moduleAvg.average">
+              {{ moduleAvg.average | number:'1.2-2' }} / 20
+            </span>
+            <mat-icon *ngIf="moduleAvg.passed" class="status-icon passed">check_circle</mat-icon>
+            <mat-icon *ngIf="!moduleAvg.passed" class="status-icon failed">cancel</mat-icon>
+          </div>
+        </div>
+        <div class="module-info">
+          <span class="coefficient">Coefficient: {{ moduleAvg.coefficient }}</span>
+          <span class="status" [class.passed]="moduleAvg.passed" [class.failed]="!moduleAvg.passed">
+            {{ moduleAvg.passed ? 'Validé' : 'Non validé' }}
+          </span>
+        </div>
+      </div>
+
+      <div *ngIf="report.moduleAverages.length === 0" class="no-modules">
+        <mat-icon>info</mat-icon>
+        <p>Aucun module inscrit</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="loading-container" *ngIf="!(studentReport$ | async)">
+  <app-loading-spinner></app-loading-spinner>
+</div>
+

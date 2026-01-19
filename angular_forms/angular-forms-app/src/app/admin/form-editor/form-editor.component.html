@@ -1,0 +1,180 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <h1 class="text-3xl font-bold text-gray-900">Modifier le formulaire</h1>
+      <p class="text-gray-600 mt-1" *ngIf="currentForm">{{ currentForm.title }}</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <form [formGroup]="formGroup" class="space-y-6">
+      
+      <!-- Form Info -->
+      <app-card title="Informations du formulaire">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+              Titre du formulaire <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              formControlName="title"
+              placeholder="Ex: Formulaire de contact"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+              Description (optionnelle)
+            </label>
+            <textarea
+              formControlName="description"
+              placeholder="Décrivez l'objectif de ce formulaire..."
+              rows="3"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            ></textarea>
+          </div>
+        </div>
+      </app-card>
+
+      <!-- Form Fields -->
+      <app-card title="Champs du formulaire">
+        <div class="space-y-4">
+          
+          <!-- Empty State -->
+          <div *ngIf="fields.length === 0" class="text-center py-8 text-gray-500">
+            <p class="mb-4">Aucun champ ajouté</p>
+            <app-button variant="primary" (clicked)="addField()">
+              ➕ Ajouter le premier champ
+            </app-button>
+          </div>
+
+          <!-- Fields List -->
+          <div *ngIf="fields.length > 0" formArrayName="fields" class="space-y-4">
+            <div 
+              *ngFor="let field of fields.controls; let i = index" 
+              [formGroupName]="i"
+              class="p-4 border border-gray-200 rounded-lg bg-gray-50"
+            >
+              <div class="flex items-start justify-between mb-3">
+                <h4 class="font-medium text-gray-900">Champ #{{ i + 1 }}</h4>
+                <div class="flex gap-2">
+                  <button
+                    type="button"
+                    (click)="moveFieldUp(i)"
+                    [disabled]="i === 0"
+                    class="text-gray-600 hover:text-gray-900 disabled:opacity-30"
+                    title="Monter"
+                  >
+                    ⬆️
+                  </button>
+                  <button
+                    type="button"
+                    (click)="moveFieldDown(i)"
+                    [disabled]="i === fields.length - 1"
+                    class="text-gray-600 hover:text-gray-900 disabled:opacity-30"
+                    title="Descendre"
+                  >
+                    ⬇️
+                  </button>
+                  <button
+                    type="button"
+                    (click)="removeField(i)"
+                    class="text-red-600 hover:text-red-800"
+                    title="Supprimer"
+                  >
+                    🗑️
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">
+                    Label <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="label"
+                    placeholder="Ex: Nom complet"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">
+                    Type <span class="text-red-500">*</span>
+                  </label>
+                  <select
+                    formControlName="type"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option *ngFor="let type of fieldTypes" [value]="type">
+                      {{ getFieldTypeLabel(type) }}
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">
+                    Placeholder
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="placeholder"
+                    placeholder="Texte d'aide..."
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+
+                <div class="flex items-center">
+                  <label class="flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      formControlName="required"
+                      class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                    />
+                    <span class="ml-2 text-sm font-medium text-gray-700">Champ obligatoire</span>
+                  </label>
+                </div>
+
+                <div *ngIf="needsOptions(field.get('type')?.value)" class="md:col-span-2">
+                  <label class="block text-sm font-medium text-gray-700 mb-1">
+                    Options (séparées par des virgules)
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="options"
+                    placeholder="Option 1, Option 2, Option 3"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Field Button -->
+          <div *ngIf="fields.length > 0" class="pt-4">
+            <app-button variant="secondary" (clicked)="addField()">
+              ➕ Ajouter un champ
+            </app-button>
+          </div>
+        </div>
+      </app-card>
+
+      <!-- Actions -->
+      <div class="flex justify-between items-center pt-6">
+        <app-button variant="secondary" (clicked)="cancel()">
+          ← Annuler
+        </app-button>
+        <app-button variant="primary" (clicked)="saveForm()">
+          💾 Enregistrer les modifications
+        </app-button>
+      </div>
+    </form>
+  </main>
+</div>
+

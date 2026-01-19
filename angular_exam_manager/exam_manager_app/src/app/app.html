@@ -1,0 +1,45 @@
+<!-- Navigation principale -->
+<nav class="main-nav">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a routerLink="/home">🎓 {{ title }}</a>
+    </div>
+    
+    <div class="nav-links">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        Accueil
+      </a>
+      <a routerLink="/exams" routerLinkActive="active">
+        Examens
+      </a>
+      
+      @if (authService.currentUser$ | async; as user) {
+        @if (user.role === 'TEACHER') {
+          <a routerLink="/teacher" routerLinkActive="active">
+            Enseignant
+          </a>
+        }
+        
+        @if (user.role === 'ADMIN') {
+          <a routerLink="/admin" routerLinkActive="active">
+            Admin
+          </a>
+        }
+      }
+    </div>
+  </div>
+</nav>
+
+<!-- Composant de notifications -->
+<app-notification></app-notification>
+
+<!-- Router Outlet - Où les composants seront affichés -->
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <p>© 2025 ExamManager - Application de gestion d'examens universitaires</p>
+  <p class="tech-info">Angular 19 • RxJS • TypeScript • 100% Frontend</p>
+</footer>

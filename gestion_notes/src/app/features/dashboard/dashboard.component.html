@@ -1,0 +1,161 @@
+<div class="dashboard-container">
+  <ng-container *ngIf="currentUser$ | async as user">
+    
+    <!-- Dashboard Admin -->
+    <div *ngIf="user.role === UserRole.ADMIN" class="admin-dashboard">
+      <h1>
+        <mat-icon>dashboard</mat-icon>
+        Tableau de Bord Administrateur
+      </h1>
+
+      <div class="stats-grid" *ngIf="adminStats$ | async as stats">
+        <mat-card class="stat-card" (click)="navigateTo('/students')">
+          <mat-card-content>
+            <div class="stat-icon" style="background-color: #2196f3;">
+              <mat-icon>school</mat-icon>
+            </div>
+            <div class="stat-info">
+              <label>Total Étudiants</label>
+              <h2>{{ stats.totalStudents }}</h2>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card" (click)="navigateTo('/modules')">
+          <mat-card-content>
+            <div class="stat-icon" style="background-color: #4caf50;">
+              <mat-icon>book</mat-icon>
+            </div>
+            <div class="stat-info">
+              <label>Total Modules</label>
+              <h2>{{ stats.totalModules }}</h2>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card" (click)="navigateTo('/controls')">
+          <mat-card-content>
+            <div class="stat-icon" style="background-color: #ff9800;">
+              <mat-icon>assignment</mat-icon>
+            </div>
+            <div class="stat-info">
+              <label>Total Contrôles</label>
+              <h2>{{ stats.totalControls }}</h2>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card highlight">
+          <mat-card-content>
+            <div class="stat-icon" style="background-color: #9c27b0;">
+              <mat-icon>grade</mat-icon>
+            </div>
+            <div class="stat-info">
+              <label>Moyenne Générale</label>
+              <h2 [appGradeHighlight]="stats.averageGeneral">
+                {{ stats.averageGeneral | number:'1.2-2' }} / 20
+              </h2>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="quick-actions">
+        <h2>Actions Rapides</h2>
+        <div class="actions-grid">
+          <button mat-raised-button color="primary" (click)="navigateTo('/students')">
+            <mat-icon>add</mat-icon>
+            Ajouter un étudiant
+          </button>
+          <button mat-raised-button color="accent" (click)="navigateTo('/modules')">
+            <mat-icon>add</mat-icon>
+            Ajouter un module
+          </button>
+          <button mat-raised-button (click)="navigateTo('/controls')">
+            <mat-icon>add</mat-icon>
+            Ajouter un contrôle
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Étudiant -->
+    <div *ngIf="user.role === UserRole.STUDENT" class="student-dashboard">
+      <h1>
+        <mat-icon>dashboard</mat-icon>
+        Mon Tableau de Bord
+      </h1>
+
+      <mat-card class="welcome-card">
+        <mat-card-content>
+          <h2>Bienvenue {{ user.username }} ! 👋</h2>
+          <p>Consultez vos résultats et suivez votre progression académique.</p>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="stats-grid" *ngIf="studentStats$ | async as stats">
+        <mat-card class="stat-card highlight">
+          <mat-card-content>
+            <div class="stat-icon" style="background-color: #4caf50;">
+              <mat-icon>grade</mat-icon>
+            </div>
+            <div class="stat-info">
+              <label>Moyenne Générale</label>
+              <h2 [appGradeHighlight]="stats.generalAverage">
+                {{ stats.generalAverage | number:'1.2-2' }} / 20
+              </h2>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <div class="stat-icon" style="background-color: #2196f3;">
+              <mat-icon>book</mat-icon>
+            </div>
+            <div class="stat-info">
+              <label>Modules Inscrits</label>
+              <h2>{{ stats.totalModules }}</h2>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <div class="stat-icon" style="background-color: #4caf50;">
+              <mat-icon>check_circle</mat-icon>
+            </div>
+            <div class="stat-info">
+              <label>Modules Validés</label>
+              <h2>{{ stats.passedModules }}</h2>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <div class="stat-icon" style="background-color: #f44336;">
+              <mat-icon>cancel</mat-icon>
+            </div>
+            <div class="stat-info">
+              <label>Modules Échoués</label>
+              <h2>{{ stats.failedModules }}</h2>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="quick-actions">
+        <h2>Accès Rapide</h2>
+        <div class="actions-grid">
+          <button mat-raised-button color="primary" (click)="navigateTo('/my-grades')">
+            <mat-icon>visibility</mat-icon>
+            Voir mes notes
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </ng-container>
+</div>
+

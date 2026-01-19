@@ -1,0 +1,101 @@
+
+<div>
+  <h1>Student Manager Container</h1>
+
+  <!-- Add student -->
+  <fieldset>
+    <legend>Add Student</legend>
+
+    <!-- IMPORTANT : ngSubmit + ngForm -->
+    <form (ngSubmit)="addStudent()" #studentForm="ngForm">
+
+      <!-- Image -->
+      <label for="imgSrc">Image</label>
+      <input 
+        type="file"
+        id="imgSrc"
+        name="imgSrc"
+        (change)="onFileSelected($event)"
+        accept="image/*"> <!-- accept="image/*" : accepte que les images  == accept=".png, .jpg, .jpeg" -->
+
+      <!-- Name -->
+      <label for="name">Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="new_student.name"
+        required>
+
+      <!-- Matricule -->
+      <label for="matricule">Matricule</label>
+      <input
+        type="number"
+        id="matricule"
+        name="matricule"
+        [(ngModel)]="new_student.matricule"
+        required>
+
+      <!-- Promotion -->
+      <label for="promotion">Promotion</label>
+      <select
+        id="promotion"
+        name="promotion"
+        [(ngModel)]="new_student.promotion"
+        required>
+        <option value="">-- Select Promotion --</option>
+        <option value="S1S2">Première année</option>
+        <option value="S3S4">Deuxième année</option>
+        <option value="S5S6">Troisième année</option>
+        <option value="S7S8">Quatrième année</option>
+        <option value="S9S10">Cinquième année</option>
+      </select>
+
+      <!-- Submit -->
+      <button type="submit" [disabled]="studentForm.invalid">Add Student</button>
+    </form>
+  </fieldset>
+</div>
+
+<!-- Liste des étudiants -->
+<hr>
+<h1>Liste des étudiants :
+  <span style="color: red;">{{ student_list.length }}</span>
+</h1>
+
+<div *ngFor="let student of student_list; let i = index" class="card" style="width: 18rem; margin-bottom: 10px;">
+  <img [src]="student.imgSrc" class="card-img-top" alt="student image" style="object-fit: cover; height: 200px;">
+  <div class="card-body">
+    <h5 class="card-title">{{ student.name }}</h5>
+    <p class="card-text">Matricule: {{ student.matricule }}</p>
+    <p class="card-text">Promotion: {{ student.promotion }}</p>
+    <button (click)="deleteStudent(i)" class="btn btn-danger" >Supprimer</button>
+  </div>
+</div>
+
+<!-- <form (ngSubmit)="addStudent()" #studentForm="ngForm"> :
+c'est un formulaire que Angular le "renforce" grâce à sa directive ngForm (automatiquement appliquée dès que tu utilises FormsModule importer dans le module).
+-----
+#studentForm="ngForm" crée une référence locale nommée studentForm qui te permet d'accéder à l'état et aux propriétés du formulaire dans ton composant.exemple, tu peux vérifier si le formulaire est valide avec studentForm.valid ou accéder aux valeurs des champs du formulaire avec studentForm.value.
+-----
+exemple de code : 
+<button type="submit" [disabled]="studentForm.invalid">Add Student</button > met le bouton en disabled si le formulaire n'est pas valide.
+***
+<p *ngIf="studentForm.valid">✅ Formulaire valide</p>
+<p *ngIf="studentForm.invalid">❌ Formulaire invalide</p>
+*** sur le composant.ts
+addStudent(form: NgForm) {
+  console.log(form.value); // les données du formulaire
+  form.resetForm(); // réinitialiser
+}
+***
+addStudent(form: NgForm) {
+  if (form.valid) {
+    console.log(this.newStudent);
+    form.resetForm();
+  }
+}
+-----
+(ngSubmit)="addStudent()" : C’est un gestionnaire d’événements Angular qui déclenche la méthode addStudent() dans ton composant TypeScript lorsque le formulaire est soumis.
+Contrairement à (click) sur un bouton, (ngSubmit) garantit que toute la logique Angular du formulaire (validation, reset, etc.) est respectée.
+Si tu mets (click)="addStudent()", ça marche, mais tu perds les avantages du ngForm. -->

@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "gender": "male",
+      "name": {
+        "title": "Mr",
+        "first": "Walter",
+        "last": "Fleming"
+      },
+      "location": {
+        "street": {
+          "number": 6994,
+          "name": "Patrick Street"
+        },
+        "city": "New Ross",
+        "state": "Westmeath",
+        "country": "Ireland",
+        "postcode": 68770,
+        "coordinates": {
+          
+          "latitude": "-0.3414", 
+          "longitude": "-56.4491"
+        },
+        "timezone": {
+          "offset": "+5:30",
+          "description": "Bombay, Calcutta, Madras, New Delhi"
+        }
+      },
+      "email": "walter.fleming@example.com",
+      "login": {
+        "uuid": "f4bbabea-8d29-4699-b70f-f525685b3499",
+        "username": "angryzebra944",
+        "password": "indiana",
+        "salt": "I2kMALLS",
+        "md5": "efbfa007fbd375750bed6052b75c16c3",
+        "sha1": "bf648bcaa09c80231c9fc93a3a5919e6c4d6cab1",
+        "sha256": "edf060514214fca93873f715a87bc620dd5d40dd032b0c21326221865f6d39c1"
+      },
+      "dob": {
+        "date": "1964-03-04T20:46:33.562Z",
+        "age": 61
+      },
+      "registered": {
+        "date": "2005-05-25T17:00:41.396Z",
+        "age": 20
+      },
+      "phone": "031-537-1356",
+      "cell": "081-481-3967",
+      "id": {
+        "name": "PPS",
+        "value": "3765034T"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/men/32.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/men/32.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/men/32.jpg"
+      },
+      "nat": "IE"
+    }
+  ],
+  "info": {
+    "seed": "2d2eb646134a70f2",
+    "results": 1,
+    "page": 1,
+    "version": "1.4"
+  }
+}
+

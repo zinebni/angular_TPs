@@ -1,0 +1,185 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto">
+    
+    <!-- Form Not Found -->
+    <div *ngIf="notFound" class="text-center">
+      <app-card>
+        <div class="py-12">
+          <div class="text-6xl mb-4">❌</div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">Formulaire introuvable</h2>
+          <p class="text-gray-600">Le formulaire que vous recherchez n'existe pas ou a été supprimé.</p>
+        </div>
+      </app-card>
+    </div>
+
+    <!-- Form Not Published -->
+    <div *ngIf="notPublished && !notFound" class="text-center">
+      <app-card>
+        <div class="py-12">
+          <div class="text-6xl mb-4">🔒</div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">Formulaire non publié</h2>
+          <p class="text-gray-600">Ce formulaire n'est pas encore disponible publiquement.</p>
+        </div>
+      </app-card>
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="submitted" class="text-center">
+      <app-card>
+        <div class="py-12">
+          <div class="text-6xl mb-4">✅</div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">Merci !</h2>
+          <p class="text-gray-600 mb-6">Votre réponse a été enregistrée avec succès.</p>
+          <app-button variant="primary" (clicked)="resetForm()">
+            Soumettre une autre réponse
+          </app-button>
+        </div>
+      </app-card>
+    </div>
+
+    <!-- Form Display -->
+    <div *ngIf="form && !submitted && !notPublished">
+      <app-card>
+        <!-- Form Header -->
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ form.title }}</h1>
+          <p *ngIf="form.description" class="text-gray-600">{{ form.description }}</p>
+        </div>
+
+        <!-- Form Fields -->
+        <form [formGroup]="formGroup!" (ngSubmit)="submitForm()" class="space-y-6">
+          
+          <div *ngFor="let field of form.fields" class="space-y-2">
+            
+            <!-- Label -->
+            <label [for]="field.id" class="block text-sm font-medium text-gray-700">
+              {{ field.label }}
+              <span *ngIf="field.required" class="text-red-500">*</span>
+            </label>
+
+            <!-- Text Input -->
+            <input
+              *ngIf="field.type === FieldType.TEXT"
+              [id]="field.id"
+              [formControlName]="field.id"
+              type="text"
+              [placeholder]="field.placeholder"
+              [class]="hasError(field.id) 
+                ? 'w-full px-3 py-2 border border-red-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500'
+                : 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'"
+            />
+
+            <!-- Number Input -->
+            <input
+              *ngIf="field.type === FieldType.NUMBER"
+              [id]="field.id"
+              [formControlName]="field.id"
+              type="number"
+              [placeholder]="field.placeholder"
+              [class]="hasError(field.id) 
+                ? 'w-full px-3 py-2 border border-red-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500'
+                : 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'"
+            />
+
+            <!-- Email Input -->
+            <input
+              *ngIf="field.type === FieldType.EMAIL"
+              [id]="field.id"
+              [formControlName]="field.id"
+              type="email"
+              [placeholder]="field.placeholder"
+              [class]="hasError(field.id) 
+                ? 'w-full px-3 py-2 border border-red-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500'
+                : 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'"
+            />
+
+            <!-- Date Input -->
+            <input
+              *ngIf="field.type === FieldType.DATE"
+              [id]="field.id"
+              [formControlName]="field.id"
+              type="date"
+              [class]="hasError(field.id) 
+                ? 'w-full px-3 py-2 border border-red-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500'
+                : 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'"
+            />
+
+            <!-- Textarea -->
+            <textarea
+              *ngIf="field.type === FieldType.TEXTAREA"
+              [id]="field.id"
+              [formControlName]="field.id"
+              [placeholder]="field.placeholder"
+              rows="4"
+              [class]="hasError(field.id) 
+                ? 'w-full px-3 py-2 border border-red-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500'
+                : 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'"
+            ></textarea>
+
+            <!-- Select -->
+            <select
+              *ngIf="field.type === FieldType.SELECT"
+              [id]="field.id"
+              [formControlName]="field.id"
+              [class]="hasError(field.id) 
+                ? 'w-full px-3 py-2 border border-red-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500'
+                : 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'"
+            >
+              <option value="">Sélectionnez une option</option>
+              <option *ngFor="let option of field.options" [value]="option.value">
+                {{ option.label }}
+              </option>
+            </select>
+
+            <!-- Checkbox -->
+            <div *ngIf="field.type === FieldType.CHECKBOX" class="flex items-center">
+              <input
+                [id]="field.id"
+                [formControlName]="field.id"
+                type="checkbox"
+                class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+              />
+              <label [for]="field.id" class="ml-2 text-sm text-gray-700">
+                {{ field.placeholder || 'Cocher cette case' }}
+              </label>
+            </div>
+
+            <!-- Radio Buttons -->
+            <div *ngIf="field.type === FieldType.RADIO" class="space-y-2">
+              <div *ngFor="let option of field.options" class="flex items-center">
+                <input
+                  [id]="field.id + '-' + option.value"
+                  [formControlName]="field.id"
+                  type="radio"
+                  [value]="option.value"
+                  class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                />
+                <label [for]="field.id + '-' + option.value" class="ml-2 text-sm text-gray-700">
+                  {{ option.label }}
+                </label>
+              </div>
+            </div>
+
+            <!-- Error Message -->
+            <p *ngIf="hasError(field.id)" class="text-sm text-red-600">
+              {{ getErrorMessage(field) }}
+            </p>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-6">
+            <app-button 
+              type="submit" 
+              variant="primary" 
+              size="lg" 
+              [fullWidth]="true"
+            >
+              📤 Envoyer ma réponse
+            </app-button>
+          </div>
+        </form>
+      </app-card>
+    </div>
+  </div>
+</div>
+

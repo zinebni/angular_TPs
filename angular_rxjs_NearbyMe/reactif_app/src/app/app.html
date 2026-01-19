@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NearbyMe</title>
+</head>
+<body>
+  <!-- Background animé avec gradient -->
+  <div class="animated-background"></div>
+
+  <div class="app-layout">
+  <!-- === SIDEBAR === -->
+  <aside class="sidebar" [class.active]="currentUser">
+    <header class="content-header">
+        <h1>Discover People Nearby</h1>
+        <p class="subtitle">Connect with users in your area</p>
+      </header>
+    <div class="search-section">
+      <div class="input-group">
+        <label>@Username</label>
+        <input [formControl]="username" placeholder="ex: silverfish550" class="input" />
+      </div>
+
+      <div class="input-group">
+        <label> Max Distance (km) </label>
+        <input [formControl]="maxDistanceControl" type="number" min="1" max="20000" class="input" />
+      </div>
+    </div>
+
+    <div *ngIf="currentUser" class="user-profile">
+      <div class="profile-header">
+        <img [src]="currentUser.picture.large" class="profile-avatar" />
+        <div class="profile-badge">You</div>
+      </div>
+
+      <div class="profile-info">
+        <h3>{{ currentUser.name.first }} {{ currentUser.name.last }}</h3>
+        <p class="username">@{{ currentUser.login.username }}</p>
+
+        <div class="profile-location">
+          <span class="location-icon">📍</span>
+          <div>
+            <p class="city">{{ currentUser.location.city }}</p>
+            <p class="country">{{ currentUser.location.country }}</p>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat">
+            <span class="stat-value">{{ (filteredUsers$ | async)?.length || 0 }}</span>
+            <span class="stat-label">Nearby</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{{ maxDistanceControl.value }}</span>
+            <span class="stat-label">Max km 📏</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!currentUser && !userNotFound" class="no-user-sidebar">
+      <div class="empty-state">
+        <span class="empty-icon">🔍</span>
+        <p>Enter your username to find nearby users</p>
+      </div>
+    </div>
+
+    <div *ngIf="userNotFound" class="error-message">
+      <span class="error-icon">❌</span>
+      <p>Username not found</p>
+      <small>"{{ username.value }}"</small>
+    </div>
+  </aside>
+
+  <!-- === MAIN CONTENT === -->
+  <main class="main-content">
+    <div class="content-wrapper">
+      
+
+      <div *ngIf="(filteredUsers$ | async) as filteredUsers">
+        <div *ngIf="filteredUsers.length > 0" class="results-section">
+          <div class="results-header">
+            <h2 >{{ filteredUsers.length }} user<span *ngIf="filteredUsers.length > 1">s</span> found</h2>
+            <span class="results-badge">{{ currentUser?.location.country }}</span>
+          </div>
+
+          <div class="cards-grid">
+            <div *ngFor="let u of filteredUsers; let i = index" class="user-card" [style.animation-delay]="i * 0.05 + 's'">
+              <div class="card-header">
+                <img [src]="u.picture.large" class="card-avatar" />
+                <div class="online-indicator"></div>
+              </div>
+
+              <div class="card-body">
+                <h3>{{ u.name.first }} {{ u.name.last }}</h3>
+                <p class="card-username">@{{ u.login.username }}</p>
+
+                <!-- Localisation complète -->
+                <div class="card-location">
+                  <span class="icon">📍</span>
+                  <span>
+                    {{ u.location.street.number }} {{ u.location.street.name }}, 
+                    {{ u.location.city }}, {{ u.location.state }}
+                  </span>
+                </div>
+
+                <!-- Pays -->
+                <div class="card-country">
+                  <span class="icon">🌎</span>
+                  <span>{{ u.location.country }}</span>
+                </div>
+
+                <!-- Distance -->
+                <div class="card-distance">
+                  <span class="icon">🚗</span>
+                  <span class="distance-value">{{ u.distance }} km</span>
+                  <span class="distance-label">away</span>
+                </div>
+
+                <!-- Email -->
+                <div class="card-email">
+                  <span class="icon">📧</span>
+                  <span class="distance-label">{{ u.email }}</span>
+                </div>
+
+                <!-- Téléphone -->
+                <div class="card-phone">
+                  <span class="icon">📞</span>
+                  <span>{{ u.cell || u.phone }}</span>
+                </div>
+
+                <!-- Âge + Année d'inscription -->
+                <div class="card-extra">
+                  <span class="icon">🎂</span>
+                  <span>{{ u.dob.age }} years</span>
+                  <span class="divider">•</span>
+                  <span>Joined {{ u.registered.date | date:'yyyy' }}</span>
+                </div>
+              </div>
+
+              <!-- <div class="card-footer">
+                <button class="btn-connect">Connect</button>
+                <button class="btn-view">View Profile</button>
+              </div> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Aucun résultat -->
+        <div *ngIf="filteredUsers.length === 0 && currentUser" class="no-results">
+          <div class="empty-state-main">
+            <span class="empty-icon-large">🌍</span>
+            <h2>No users found nearby</h2>
+            <p>No one in <strong>{{ currentUser.location.country }}</strong> within
+              <strong>{{ maxDistanceControl.value }} km</strong></p>
+            <button class="btn-expand" (click)="maxDistanceControl.setValue(maxDistanceControl.value! * 2)">
+              🔍 Expand search radius
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- État initial -->
+      <div *ngIf="!currentUser && !userNotFound" class="initial-state">
+        <div class="welcome-message">
+          <h2>Welcome to <span class="highlight">NearbyMe</span></h2>
+          <p>Enter your username in the sidebar to discover people nearby</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

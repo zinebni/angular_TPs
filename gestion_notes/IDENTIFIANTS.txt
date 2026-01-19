@@ -1,0 +1,150 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║                    🔐 IDENTIFIANTS DE CONNEXION                          ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         👨‍💼 COMPTE ADMINISTRATEUR                         │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  Username:  admin
+  Password:  admin123
+
+  Accès:
+    ✅ Dashboard avec statistiques globales
+    ✅ Gestion complète des étudiants (CRUD)
+    ✅ Vue de tous les bulletins
+    ✅ Export des données
+    ✅ Toutes les fonctionnalités
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         👨‍🎓 COMPTE ÉTUDIANT 1                            │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  Username:  student1
+  Password:  student123
+
+  Accès:
+    ✅ Dashboard personnel
+    ✅ Consultation de ses propres notes
+    ✅ Moyenne générale et par module
+    ✅ Export de son bulletin
+
+  Informations:
+    Nom:       Jean DUPONT
+    Email:     jean.dupont@email.com
+    Matricule: ETU001
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         👨‍🎓 COMPTE ÉTUDIANT 2                            │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  Username:  student2
+  Password:  student123
+
+  Accès:
+    ✅ Dashboard personnel
+    ✅ Consultation de ses propres notes
+    ✅ Moyenne générale et par module
+    ✅ Export de son bulletin
+
+  Informations:
+    Nom:       Marie MARTIN
+    Email:     marie.martin@email.com
+    Matricule: ETU002
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         ⚡ CONNEXION RAPIDE                               │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  Sur la page de login, utilisez les boutons :
+
+    [Admin]     → Connexion automatique en tant qu'admin
+    [Étudiant]  → Connexion automatique en tant que student1
+
+  Ou saisissez manuellement les identifiants ci-dessus.
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         🔄 RÉINITIALISER LES DONNÉES                      │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  Si vous avez modifié les données et souhaitez revenir à l'état initial :
+
+  1. Ouvrir la console du navigateur (F12)
+  2. Exécuter : localStorage.clear()
+  3. Rafraîchir la page (F5)
+
+  Les données de démo seront automatiquement rechargées.
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         📊 DONNÉES DE DÉMO                                │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  L'application contient des données de démonstration :
+
+  Étudiants:  3 étudiants pré-créés
+  Modules:    4 modules académiques
+              - Mathématiques
+              - Physique
+              - Informatique
+              - Anglais
+  Contrôles:  Plusieurs contrôles avec notes par module
+  Notes:      Notes variées pour démonstration
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         🔒 SÉCURITÉ                                       │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  ⚠️  IMPORTANT : Ceci est une application de DÉMONSTRATION
+
+  - L'authentification est SIMULÉE (frontend only)
+  - Les mots de passe sont stockés en CLAIR
+  - Les données sont dans le LocalStorage du navigateur
+  - NE PAS utiliser en production sans backend sécurisé
+
+  Pour une vraie application :
+    → Consultez docs/MIGRATION_BACKEND.md
+    → Implémentez une authentification JWT
+    → Utilisez une vraie base de données
+    → Hashez les mots de passe
+    → Utilisez HTTPS
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         💡 ASTUCES                                        │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  1. Testez d'abord avec le compte ADMIN pour voir toutes les fonctionnalités
+  2. Puis testez avec un compte ÉTUDIANT pour voir les restrictions
+  3. Essayez de créer, modifier et supprimer des étudiants (admin)
+  4. Consultez les bulletins et exportez les données
+  5. Déconnectez-vous et reconnectez-vous pour tester la session
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         📚 DOCUMENTATION                                  │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  Pour plus d'informations sur l'authentification :
+    → docs/AUTHENTICATION.md
+
+  Pour comprendre le système de rôles :
+    → docs/AUTHENTICATION.md (section "Gestion des Rôles")
+
+  Pour toutes vos questions :
+    → FAQ.md
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         🚀 DÉMARRAGE                                      │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  1. Installer :  npm install
+  2. Lancer :     npm start
+  3. Ouvrir :     http://localhost:4200
+  4. Connecter :  Utiliser les identifiants ci-dessus
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║                         Bon test de l'application ! 🎉                   ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+

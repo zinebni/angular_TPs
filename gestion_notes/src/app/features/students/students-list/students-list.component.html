@@ -1,0 +1,112 @@
+<div class="students-container">
+  <div class="header">
+    <h1>
+      <mat-icon>school</mat-icon>
+      Gestion des Étudiants
+    </h1>
+    <button mat-raised-button color="primary" (click)="openAddDialog()">
+      <mat-icon>add</mat-icon>
+      Ajouter un étudiant
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="(studentsWithStats$ | async) || []" class="students-table">
+          
+          <!-- Colonne Nom -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Nom</th>
+            <td mat-cell *matCellDef="let item">
+              <div class="student-name">
+                <mat-icon class="student-icon">person</mat-icon>
+                {{ item.student.name }}
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Colonne Email -->
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let item">{{ item.student.email }}</td>
+          </ng-container>
+
+          <!-- Colonne Numéro d'inscription -->
+          <ng-container matColumnDef="registrationNumber">
+            <th mat-header-cell *matHeaderCellDef>N° Inscription</th>
+            <td mat-cell *matCellDef="let item">
+              <mat-chip>{{ item.student.registrationNumber }}</mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Colonne Modules -->
+          <ng-container matColumnDef="modules">
+            <th mat-header-cell *matHeaderCellDef>Modules</th>
+            <td mat-cell *matCellDef="let item">
+              <mat-chip-set>
+                <mat-chip *ngFor="let module of item.student.modules.slice(0, 2)">
+                  {{ module.code }}
+                </mat-chip>
+                <mat-chip *ngIf="item.student.modules.length > 2">
+                  +{{ item.student.modules.length - 2 }}
+                </mat-chip>
+              </mat-chip-set>
+            </td>
+          </ng-container>
+
+          <!-- Colonne Moyenne -->
+          <ng-container matColumnDef="average">
+            <th mat-header-cell *matHeaderCellDef>Moyenne Générale</th>
+            <td mat-cell *matCellDef="let item">
+              <span 
+                *ngIf="item.stats" 
+                [appGradeHighlight]="item.stats.generalAverage"
+                class="average-badge">
+                {{ item.stats.generalAverage | number:'1.2-2' }} / 20
+              </span>
+              <span *ngIf="!item.stats" class="no-data">N/A</span>
+            </td>
+          </ng-container>
+
+          <!-- Colonne Actions -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let item">
+              <button 
+                mat-icon-button 
+                color="primary" 
+                (click)="viewDetails(item.student)"
+                matTooltip="Voir les détails">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button 
+                mat-icon-button 
+                color="accent" 
+                (click)="openEditDialog(item.student)"
+                matTooltip="Modifier">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button 
+                mat-icon-button 
+                color="warn" 
+                (click)="deleteStudent(item.student)"
+                matTooltip="Supprimer">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="student-row"></tr>
+        </table>
+
+        <div *ngIf="(students$ | async)?.length === 0" class="no-data-message">
+          <mat-icon>info</mat-icon>
+          <p>Aucun étudiant trouvé. Cliquez sur "Ajouter un étudiant" pour commencer.</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

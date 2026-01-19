@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>
+  {{ isEditMode ? 'Modifier l\'étudiant' : 'Ajouter un étudiant' }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="studentForm" class="student-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nom complet</mat-label>
+      <input matInput formControlName="name" placeholder="Ex: Jean Dupont">
+      <mat-error *ngIf="studentForm.get('name')?.invalid">
+        {{ getErrorMessage('name') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" placeholder="Ex: jean.dupont@email.com">
+      <mat-error *ngIf="studentForm.get('email')?.invalid">
+        {{ getErrorMessage('email') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Numéro d'inscription</mat-label>
+      <input matInput formControlName="registrationNumber" placeholder="Ex: ETU2024001">
+      <mat-hint>Lettres majuscules et chiffres uniquement</mat-hint>
+      <mat-error *ngIf="studentForm.get('registrationNumber')?.invalid">
+        {{ getErrorMessage('registrationNumber') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Avatar URL (optionnel)</mat-label>
+      <input matInput formControlName="avatar" placeholder="https://...">
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Annuler</button>
+  <button 
+    mat-raised-button 
+    color="primary" 
+    (click)="onSubmit()"
+    [disabled]="studentForm.invalid">
+    {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+  </button>
+</mat-dialog-actions>
+
